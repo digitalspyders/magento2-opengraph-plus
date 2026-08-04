@@ -1,0 +1,17 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (if any frontend tooling is added later)
+node_modules/
+
+# Magento build artifacts
+var/
+pub/static/
+pub/media/
