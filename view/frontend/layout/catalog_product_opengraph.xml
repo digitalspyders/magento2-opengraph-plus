@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Digital Spyders - OpenGraph Plus
+ *
+ * Overrides Magento's native catalog_product_opengraph handle to:
+ * 1. Remove the core opengraph.general block (and Hyva's copy).
+ * 2. Inject our own OG/Twitter head block with the product resolver.
+ *
+ * @category  DigitalSpyders
+ * @package   DigitalSpyders_OpenGraphPlus
+ * @author    Digital Spyders Development Team
+ * @copyright Copyright (c) 2026 Digital Spyders
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="opengraph.general" remove="true"/>
+        <referenceBlock name="opengraph.currency" remove="true"/>
+        <referenceBlock name="head.additional">
+            <block class="DigitalSpyders\OpenGraphPlus\Block\Frontend\OpenGraphHead"
+                   name="digitalspyders.opengraph.head.product"
+                   template="DigitalSpyders_OpenGraphPlus::opengraph/head.phtml">
+                <arguments>
+                    <argument name="resolver" xsi:type="object">DigitalSpyders\OpenGraphPlus\Model\Resolver\ProductResolver</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

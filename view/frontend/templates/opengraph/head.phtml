@@ -1,0 +1,20 @@
+<?php
+/**
+ * Digital Spyders - OpenGraph Plus
+ *
+ * @category  DigitalSpyders
+ * @package   DigitalSpyders_OpenGraphPlus
+ * @author    Digital Spyders Development Team
+ * @copyright Copyright (c) 2026 Digital Spyders
+ */
+
+/** @var $block \DigitalSpyders\OpenGraphPlus\Block\Frontend\OpenGraphHead */
+/** @var $viewModel \DigitalSpyders\OpenGraphPlus\ViewModel\OpenGraphViewModel */
+
+$viewModel = $block->getOpenGraphViewModel();
+$tags = $viewModel->getTags();
+?>
+<?php foreach ($tags as $tag): ?>
+    <meta <?= $block->escapeHtml($tag['attribute']) ?>="<?= $block->escapeHtml($tag['name']) ?>"
+          content="<?= $block->escapeHtml($tag['content']) ?>" />
+<?php endforeach; ?>

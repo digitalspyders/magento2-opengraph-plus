@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Digital Spyders - OpenGraph Plus
+ *
+ * Adds the OpenGraph Plus head block to category pages.
+ *
+ * @category  DigitalSpyders
+ * @package   DigitalSpyders_OpenGraphPlus
+ * @author    Digital Spyders Development Team
+ * @copyright Copyright (c) 2026 Digital Spyders
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="head.additional">
+            <block class="DigitalSpyders\OpenGraphPlus\Block\Frontend\OpenGraphHead"
+                   name="digitalspyders.opengraph.head.category"
+                   template="DigitalSpyders_OpenGraphPlus::opengraph/head.phtml">
+                <arguments>
+                    <argument name="resolver" xsi:type="object">DigitalSpyders\OpenGraphPlus\Model\Resolver\CategoryResolver</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

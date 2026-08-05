@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Digital Spyders - OpenGraph Plus
+ *
+ * @category  DigitalSpyders
+ * @package   DigitalSpyders_OpenGraphPlus
+ * @author    Digital Spyders Development Team
+ * @copyright Copyright (c) 2026 Digital Spyders
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Suppress Magento's native Open Graph output -->
+    <type name="Magento\Catalog\Block\Product\View">
+        <plugin name="digitalspyders_opengraph_plus_suppress_core"
+                type="DigitalSpyders\OpenGraphPlus\Plugin\Block\SuppressCoreOpenGraphPlugin"/>
+    </type>
+</config>

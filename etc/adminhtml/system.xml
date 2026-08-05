@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Digital Spyders - OpenGraph Plus
+ *
+ * @category  DigitalSpyders
+ * @package   DigitalSpyders_OpenGraphPlus
+ * @author    Digital Spyders Development Team
+ * @copyright Copyright (c) 2026 Digital Spyders
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="digitalspyders" translate="label" sortOrder="500">
+            <label>Digital Spyders</label>
+        </tab>
+
+        <section id="opengraph_plus" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>OpenGraph Plus</label>
+            <tab>digitalspyders</tab>
+            <resource>DigitalSpyders_OpenGraphPlus::config</resource>
+
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Module</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="manual_only" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Manual-only Mode</label>
+                    <comment>Only render tags when manual data exists. Disables all fallback behavior.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="suppress_core_og" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Suppress Magento Core OG Output</label>
+                    <comment>Removes Magento's native Open Graph tags to prevent duplicates.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+
+            <group id="defaults" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Defaults &amp; Fallbacks</label>
+                <field id="site_name" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Site Name</label>
+                    <comment>Used for og:site_name when no manual value is set. Leave empty to use the store name.</comment>
+                </field>
+                <field id="twitter_card" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Twitter Card Type</label>
+                    <source_model>DigitalSpyders\OpenGraphPlus\Model\Config\Source\TwitterCard</source_model>
+                </field>
+                <field id="fallback_title_pattern" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Fallback Title Pattern</label>
+                    <comment>Pattern for og:title when no manual value is set. Use {{entity_name}} and {{store_name}}.</comment>
+                </field>
+                <field id="fallback_description_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Fallback Description Pattern</label>
+                    <comment>Pattern for og:description when no manual value is set.</comment>
+                </field>
+                <field id="fallback_image" translate="label" type="image" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Fallback Image</label>
+                    <comment>Default OG image when no manual or entity image is set. Target: 1200x630px.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                    <upload_dir config="system/filesystem/media" scope_info="1">opengraph_plus</upload_dir>
+                    <base_url type="media" scope_info="1">opengraph_plus</base_url>
+                </field>
+            </group>
+
+            <group id="validation" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Validation</label>
+                <field id="mode" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Validation Mode</label>
+                    <comment>Soft mode shows warnings only. Strict mode blocks saves when limits are exceeded.</comment>
+                    <source_model>DigitalSpyders\OpenGraphPlus\Model\Config\Source\ValidationMode</source_model>
+                </field>
+                <field id="title_max_length" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title Max Length</label>
+                    <comment>Recommended social limit for og:title and twitter:title.</comment>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                </field>
+                <field id="description_max_length" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Description Max Length</label>
+                    <comment>Recommended social limit for og:description and twitter:description.</comment>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                </field>
+                <field id="image_target_width" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Image Target Width (px)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                </field>
+                <field id="image_target_height" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Image Target Height (px)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                </field>
+                <field id="image_max_filesize_kb" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Image Max Filesize (KB)</label>
+                    <comment>Warns when uploaded images exceed this file size.</comment>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

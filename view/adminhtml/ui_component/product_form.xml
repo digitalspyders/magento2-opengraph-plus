@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Digital Spyders - OpenGraph Plus
+ *
+ * @category  DigitalSpyders
+ * @package   DigitalSpyders_OpenGraphPlus
+ * @author    Digital Spyders Development Team
+ * @copyright Copyright (c) 2026 Digital Spyders
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="opengraph_plus" sortOrder="100">
+        <settings>
+            <label translate="true">OpenGraph / Social Sharing</label>
+            <collapsible>true</collapsible>
+            <opened>false</opened>
+            <dataScope>data.product</dataScope>
+        </settings>
+
+        <field name="og_title" formElement="input" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Open Graph Title</label>
+                <notice translate="true">Recommended max 60 characters. Falls back to product name if empty.</notice>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">255</rule>
+                </validation>
+            </settings>
+        </field>
+
+        <field name="og_description" formElement="textarea" sortOrder="20">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Open Graph Description</label>
+                <notice translate="true">Recommended max 160 characters. Falls back to product short description if empty.</notice>
+            </settings>
+        </field>
+
+        <field name="og_image" formElement="imageUploader" sortOrder="30">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">opengraph_plus</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Open Graph Image</label>
+                <notice translate="true">Recommended: 1200x630px. Falls back to product base image if empty.</notice>
+            </settings>
+            <formElements>
+                <imageUploader>
+                    <settings>
+                        <allowedExtensions>jpg jpeg png gif webp</allowedExtensions>
+                        <maxFileSize>2097152</maxFileSize>
+                        <uploaderConfig>
+                            <param xsi:type="string" name="url">opengraph_plus/image/upload</param>
+                        </uploaderConfig>
+                    </settings>
+                </imageUploader>
+            </formElements>
+        </field>
+
+        <field name="og_image_alt" formElement="input" sortOrder="40">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Open Graph Image Alt Text</label>
+                <notice translate="true">Accessibility text for the OG image.</notice>
+            </settings>
+        </field>
+
+        <field name="og_site_name" formElement="input" sortOrder="50">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Open Graph Site Name</label>
+                <notice translate="true">Override the default site name for this entity. Leave empty to use config default.</notice>
+            </settings>
+        </field>
+
+        <field name="twitter_card" formElement="select" sortOrder="60">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">opengraph_plus</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Twitter Card Type</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="DigitalSpyders\OpenGraphPlus\Model\Config\Source\TwitterCard"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+
+        <field name="twitter_title" formElement="input" sortOrder="70">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Twitter Title</label>
+                <notice translate="true">Falls back to OG title if empty.</notice>
+            </settings>
+        </field>
+
+        <field name="twitter_description" formElement="textarea" sortOrder="80">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Twitter Description</label>
+                <notice translate="true">Falls back to OG description if empty.</notice>
+            </settings>
+        </field>
+
+        <field name="twitter_image" formElement="imageUploader" sortOrder="90">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">opengraph_plus</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Twitter Image</label>
+                <notice translate="true">Falls back to OG image if empty.</notice>
+            </settings>
+            <formElements>
+                <imageUploader>
+                    <settings>
+                        <allowedExtensions>jpg jpeg png gif webp</allowedExtensions>
+                        <maxFileSize>2097152</maxFileSize>
+                        <uploaderConfig>
+                            <param xsi:type="string" name="url">opengraph_plus/image/upload</param>
+                        </uploaderConfig>
+                    </settings>
+                </imageUploader>
+            </formElements>
+        </field>
+
+        <field name="twitter_image_alt" formElement="input" sortOrder="100">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Twitter Image Alt Text</label>
+            </settings>
+        </field>
+    </fieldset>
+</form>

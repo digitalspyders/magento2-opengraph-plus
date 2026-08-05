@@ -1,0 +1,31 @@
+{
+    "digitalspyders_opengraph_plus_metadata": {
+        "column": {
+            "metadata_id": true,
+            "entity_type": true,
+            "entity_id": true,
+            "store_id": true,
+            "og_title": true,
+            "og_description": true,
+            "og_image": true,
+            "og_image_alt": true,
+            "og_site_name": true,
+            "twitter_card": true,
+            "twitter_title": true,
+            "twitter_description": true,
+            "twitter_image": true,
+            "twitter_image_alt": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "DSP_OG_ENTITY_STORE_UNIQUE": true
+        },
+        "index": {
+            "DSP_OG_ENTITY_TYPE": true,
+            "DSP_OG_ENTITY_ID": true,
+            "DSP_OG_STORE_ID": true
+        }
+    }
+}

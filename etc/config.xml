@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Digital Spyders - OpenGraph Plus
+ *
+ * @category  DigitalSpyders
+ * @package   DigitalSpyders_OpenGraphPlus
+ * @author    Digital Spyders Development Team
+ * @copyright Copyright (c) 2026 Digital Spyders
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <opengraph_plus>
+            <general>
+                <enabled>1</enabled>
+                <manual_only>0</manual_only>
+                <suppress_core_og>1</suppress_core_og>
+            </general>
+            <defaults>
+                <twitter_card>summary_large_image</twitter_card>
+                <fallback_title_pattern>{{entity_name}}</fallback_title_pattern>
+            </defaults>
+            <validation>
+                <mode>soft</mode>
+                <title_max_length>60</title_max_length>
+                <description_max_length>160</description_max_length>
+                <image_target_width>1200</image_target_width>
+                <image_target_height>630</image_target_height>
+                <image_max_filesize_kb>1024</image_max_filesize_kb>
+            </validation>
+        </opengraph_plus>
+    </default>
+</config>

@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Digital Spyders - OpenGraph Plus
+ *
+ * @category  DigitalSpyders
+ * @package   DigitalSpyders_OpenGraphPlus
+ * @author    Digital Spyders Development Team
+ * @copyright Copyright (c) 2026 Digital Spyders
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Plugin: inject OG metadata into the product form data provider -->
+    <type name="Magento\Catalog\Ui\DataProvider\Product\Form\ProductDataProvider">
+        <plugin name="digitalspyders_opengraph_plus_product_data"
+                type="DigitalSpyders\OpenGraphPlus\Plugin\Ui\DataProvider\Product\Form\OpenGraphProductDataProviderPlugin"/>
+    </type>
+
+    <!-- Plugin: inject OG metadata into the category form data provider -->
+    <type name="Magento\Catalog\Model\Category\DataProvider">
+        <plugin name="digitalspyders_opengraph_plus_category_data"
+                type="DigitalSpyders\OpenGraphPlus\Plugin\Ui\DataProvider\Category\OpenGraphCategoryDataProviderPlugin"/>
+    </type>
+
+    <!-- Plugin: inject OG metadata into the CMS page form data provider -->
+    <type name="Magento\Cms\Model\Page\DataProvider">
+        <plugin name="digitalspyders_opengraph_plus_cms_page_data"
+                type="DigitalSpyders\OpenGraphPlus\Plugin\Ui\DataProvider\Cms\OpenGraphCmsPageDataProviderPlugin"/>
+    </type>
+
+    <!-- Image uploader for OG/Twitter images.
+         Uses our own class (not Magento\Catalog\Model\ImageUploader) so that the
+         MediaGalleryCatalogIntegration SaveBaseCategoryImageInformation plugin
+         does not fire and corrupt the file path. -->
+    <type name="DigitalSpyders\OpenGraphPlus\Model\ImageUploader">
+        <arguments>
+            <argument name="baseTmpPath" xsi:type="string">opengraph_plus/tmp</argument>
+            <argument name="basePath" xsi:type="string">opengraph_plus</argument>
+            <argument name="allowedExtensions" xsi:type="array">
+                <item name="jpg" xsi:type="string">jpg</item>
+                <item name="jpeg" xsi:type="string">jpeg</item>
+                <item name="png" xsi:type="string">png</item>
+                <item name="gif" xsi:type="string">gif</item>
+                <item name="webp" xsi:type="string">webp</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="DigitalSpyders\OpenGraphPlus\Controller\Adminhtml\Image\Upload">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">DigitalSpyders\OpenGraphPlus\Model\ImageUploader</argument>
+        </arguments>
+    </type>
+
+    <!-- Save observers use the same uploader to move files out of the tmp directory -->
+    <type name="DigitalSpyders\OpenGraphPlus\Observer\AbstractSaveMetadataObserver">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">DigitalSpyders\OpenGraphPlus\Model\ImageUploader</argument>
+        </arguments>
+    </type>
+</config>

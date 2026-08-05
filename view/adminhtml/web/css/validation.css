@@ -1,0 +1,16 @@
+/* Digital Spyders - OpenGraph Plus admin validation styles */
+
+.dsp-og-warning {
+    color: #d96a00;
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0;
+}
+
+.dsp-og-error {
+    color: #e22626;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0;
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Digital Spyders - OpenGraph Plus
+ *
+ * @category  DigitalSpyders
+ * @package   DigitalSpyders_OpenGraphPlus
+ * @author    Digital Spyders Development Team
+ * @copyright Copyright (c) 2026 Digital Spyders
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="digitalspyders_opengraph_plus_metadata" resource="default" engine="innodb"
+           comment="DigitalSpyders OpenGraph Plus - Manual OG/Twitter metadata per entity per store">
+        <column xsi:type="int" name="metadata_id" unsigned="true" nullable="false" identity="true"
+                comment="Metadata Record ID"/>
+        <column xsi:type="varchar" name="entity_type" nullable="false" length="32"
+                comment="Entity Type: product, category, cms_page"/>
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false"
+                comment="Entity ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Store ID (0 = default scope)"/>
+        <column xsi:type="varchar" name="og_title" nullable="true" length="255"
+                comment="Open Graph Title"/>
+        <column xsi:type="text" name="og_description" nullable="true"
+                comment="Open Graph Description"/>
+        <column xsi:type="varchar" name="og_image" nullable="true" length="255"
+                comment="Open Graph Image (relative path under pub/media/)"/>
+        <column xsi:type="varchar" name="og_image_alt" nullable="true" length="255"
+                comment="Open Graph Image Alt Text"/>
+        <column xsi:type="varchar" name="og_site_name" nullable="true" length="255"
+                comment="Open Graph Site Name Override"/>
+        <column xsi:type="varchar" name="twitter_card" nullable="true" length="32"
+                comment="Twitter Card Type"/>
+        <column xsi:type="varchar" name="twitter_title" nullable="true" length="255"
+                comment="Twitter Title"/>
+        <column xsi:type="text" name="twitter_description" nullable="true"
+                comment="Twitter Description"/>
+        <column xsi:type="varchar" name="twitter_image" nullable="true" length="255"
+                comment="Twitter Image (relative path under pub/media/)"/>
+        <column xsi:type="varchar" name="twitter_image_alt" nullable="true" length="255"
+                comment="Twitter Image Alt Text"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Record Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Record Modification Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="metadata_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="DSP_OG_ENTITY_STORE_UNIQUE">
+            <column name="entity_type"/>
+            <column name="entity_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <index referenceId="DSP_OG_ENTITY_TYPE" indexType="btree">
+            <column name="entity_type"/>
+        </index>
+        <index referenceId="DSP_OG_ENTITY_ID" indexType="btree">
+            <column name="entity_id"/>
+        </index>
+        <index referenceId="DSP_OG_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+</schema>

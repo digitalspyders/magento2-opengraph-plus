@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Digital Spyders - OpenGraph Plus
+ *
+ * @category  DigitalSpyders
+ * @package   DigitalSpyders_OpenGraphPlus
+ * @author    Digital Spyders Development Team
+ * @copyright Copyright (c) 2026 Digital Spyders
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="DigitalSpyders\OpenGraphPlus\Api\Data\MetadataInterface"
+                type="DigitalSpyders\OpenGraphPlus\Model\Metadata"/>
+    <preference for="DigitalSpyders\OpenGraphPlus\Api\MetadataRepositoryInterface"
+                type="DigitalSpyders\OpenGraphPlus\Model\MetadataRepository"/>
+
+    <type name="Magento\Framework\Api\SearchCriteria\CollectionProcessor\FilterProcessor">
+        <arguments>
+            <argument name="customFilters" xsi:type="array"/>
+        </arguments>
+    </type>
+
+    <!-- Register the CLI audit command -->
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="opengraph_audit" xsi:type="object">DigitalSpyders\OpenGraphPlus\Console\Command\AuditCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
