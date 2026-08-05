@@ -21,6 +21,24 @@ Magento 2 module providing professional, manual control over Open Graph and Twit
 
 ## Installation
 
+### Step 1: Add the repository
+
+Since this is a private package, add the GitHub repository to your Magento project's `composer.json`:
+
+```bash
+composer config repositories.opengraph-plus vcs https://github.com/digitalspyders/magento2-opengraph-plus
+```
+
+### Step 2: Configure GitHub authentication
+
+Generate a Personal Access Token (PAT) at https://github.com/settings/tokens with `repo` scope, then:
+
+```bash
+composer config github-oauth.github.com <your-token>
+```
+
+### Step 3: Install the module
+
 ```bash
 composer require digitalspyders/module-opengraph-plus
 bin/magento setup:upgrade
