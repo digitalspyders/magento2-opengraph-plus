@@ -40,7 +40,7 @@ composer config github-oauth.github.com <your-token>
 ### Step 3: Install the module
 
 ```bash
-composer require digitalspyders/module-opengraph-plus
+composer require digitalspyders/module-opengraph-plus:^1.0
 bin/magento setup:upgrade
 bin/magento setup:di:compile
 bin/magento setup:static-content:deploy -f
